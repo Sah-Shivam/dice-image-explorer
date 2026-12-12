@@ -4,6 +4,7 @@ import axios from 'axios';
 const App = () => {
   const [dice, setDice] = useState(1);
   const [images, setImages] = useState([]);
+  const [fetchNow, setFetchNow] = useState(true);
 
   const diceFaces = {
     1: '⚀',
@@ -26,26 +27,35 @@ const App = () => {
   };
 
   useEffect(() => {
-    fetchImages(dice);
+    if (fetchNow) {
+      fetchImages(dice);
+      setFetchNow(false);
+    }
   }, [dice]);
 
+  
   const handleRollDice = () => {
+    for(let i=0;i<5;i++){
+      setTimeout(() => {
     const randomDice = Math.floor(Math.random() * 6) + 1;
-    setDice(randomDice);
-  };
+    if(i===4) {
+      setFetchNow(true)
+    }
+    setDice(randomDice);},500*i)
+  }};
 
   return (
-    <div className="flex flex-col items-center justify-center">
-      <div className="text-center mt-10 text-6xl">
+    <div className="flex flex-col items-center justify-center bg-teal-300 min-h-screen">
+      <div className="text-center mt-10 text-9xl cursor-pointer transition duration-1000" onClick={handleRollDice}>
         {diceFaces[dice]}
       </div>
 
-      <button
+      {/* <button
         onClick={handleRollDice}
         className="text-center bg-blue-400 text-white rounded-sm px-4 py-2 mt-4 cursor-pointer"
       >
         Roll Dice
-      </button>
+      </button> */}
 
       <div className="flex flex-wrap justify-center gap-4 mt-8">
         {images.map((img) => (
